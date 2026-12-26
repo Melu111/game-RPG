@@ -6,39 +6,50 @@ import story
 
 def show_start():
     print()
-    print("=" * 52)
-    print("   Последний рубеж")
-    print("   зомби-апокалипсис мини-RPG")
-    print("=" * 52)
+    print("═" * 52)
+    print()
+    print("          Последний рубеж")
+    print("    зомби-апокалипсис мини-RPG")
+    print()
+    print("═" * 52)
     print()
     for line in story.INTRO:
         print(line)
+    print()
+    print("─" * 52)
     print()
 
 
 def show_location(location, index, total):
     print()
-    print(f"--- Локация {index}/{total}: {location.name} ---")
-    print(location.description)
+    print("═" * 52)
+    print(f"   Локация {index} из {total}: {location.name}")
+    print(f"   {location.description}")
+    print("═" * 52)
     print()
 
 
 def show_status(hero, loc):
-    print(f"Здоровье: {hero.hp}/{hero.max_hp}   Атака: {hero.attack}   Защита: {hero.defense}   Уровень: {hero.level}   Опыт: {hero.xp}/{hero.xp_required()}")
+    print()
+    print("─" * 52)
+    print(f" Здоровье: {hero.hp}/{hero.max_hp}   Атака: {hero.attack}   Защита: {hero.defense}   Уровень: {hero.level}   Опыт: {hero.xp}/{hero.xp_required()}")
     if loc.enemies:
         e = loc.enemies[0]
-        print(f"Враг: {e.name}   Здоровье: {e.hp}/{e.max_hp}")
+        print(f" Враг: {e.name}   Здоровье: {e.hp}/{e.max_hp}")
     else:
-        print("Врагов нет.")
+        print(" Врагов нет.")
+    print("─" * 52)
 
 
 def show_inventory(hero):
     if not hero.inventory:
         print("Инвентарь пуст.")
         return False
+    print()
     print("Инвентарь:")
     for i, item in enumerate(hero.inventory, start=1):
         print(f"  {i}. {item}")
+    print()
     return True
 
 
@@ -48,18 +59,24 @@ def show_use_result(item_name, result_text):
 
 def show_victory(hero):
     print()
-    print("=" * 52)
+    print("═" * 52)
+    print()
     print(story.VICTORY)
-    print("=" * 52)
+    print()
+    print("═" * 52)
     print(f"Герой: {hero.name}   Уровень: {hero.level}   Опыт: {hero.xp}")
+    print()
 
 
 def show_defeat(hero):
     print()
-    print("=" * 52)
+    print("═" * 52)
+    print()
     print(story.DEFEAT)
-    print("=" * 52)
+    print()
+    print("═" * 52)
     print(f"Герой: {hero.name}   Здоровье: 0   Уровень: {hero.level}")
+    print()
 
 
 def ask_name():
