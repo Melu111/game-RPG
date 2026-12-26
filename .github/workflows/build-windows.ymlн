@@ -1,6 +1,8 @@
+# сборка Windows .exe
 name: Build Windows .exe
 
-
+# Занимается PyInstaller'ом: собирает .exe для Windows.
+# Запуск: Actions → «Build Windows .exe» → Run workflow.
 
 on:
   workflow_dispatch:
