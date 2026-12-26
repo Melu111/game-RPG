@@ -1,9 +1,7 @@
 # -*- coding: utf-8 -*-
 """
-mini_rpg — зомби-апокалипсис мини-RPG.
-Точка входа, общий игровой цикл.
+mini_rpg — зомби-апокалипсис мини-RPG
 
-Запуск: python3 main.py
 """
 
 import combat
@@ -25,7 +23,9 @@ def run_game():
             if world.is_last():
                 ui.show_victory(hero)
                 return
-            print(f"{loc.name} зачищена. Переход...")
+            print()
+            print(f"  ▶ {loc.name} зачищена. Переход...")
+            print()
             world.advance()
             continue
 
@@ -33,10 +33,10 @@ def run_game():
 
         while loc.enemies:
             ui.show_status(hero, loc)
-            print("Команды: атака | защита | инвентарь | выйти")
+            print("Команды: 1 (атака) | 2 (защита) | 3 (инвентарь) | 4 (выйти)")
             cmd = ui.ask("Команда: ")
 
-            if cmd == "атака":
+            if cmd in ("атака", "1"):
                 trap_check(hero, loc, "атака")
                 if hero.is_dead():
                     ui.show_defeat(hero)
@@ -52,7 +52,7 @@ def run_game():
                 else:
                     deal_enemy_turn(hero, loc, enemy)
 
-            elif cmd == "защита":
+            elif cmd in ("защита", "2"):
                 enemy = loc.current_enemy()
                 damage = combat.enemy_damage(enemy, hero, defend=True)
                 hero.hp -= damage
@@ -61,7 +61,7 @@ def run_game():
                     ui.show_defeat(hero)
                     return
 
-            elif cmd == "инвентарь":
+            elif cmd in ("инвентарь", "3"):
                 result = use_item_menu(hero, loc)
                 if result is None:
                     continue
@@ -91,13 +91,15 @@ def run_game():
             elif cmd in ("", "отмена", "0"):
                 continue
 
-            elif cmd in ("выйти", "выход", "exit", "quit"):
+            elif cmd in ("выйти", "выход", "exit", "quit", "4"):
                 if ui.ask_yes_no("Вы действительно хотите выйти? (да/нет): "):
                     print("Выход из игры...")
                     return
 
             else:
-                print("Неизвестная команда. Попробуй 'атака', 'защита' или 'инвентарь'.")
+                print("Неизвестная команда. Попробуй 1 (атака), 2 (защита) или 3 (инвентарь).")
+
+            print()
 
             if loc.is_cleared():
                 break
@@ -106,7 +108,9 @@ def run_game():
             if world.is_last():
                 ui.show_victory(hero)
                 return
-            print(f"{loc.name} зачищена. Переход...")
+            print()
+            print(f"  ▶ {loc.name} зачищена. Переход...")
+            print()
             world.advance()
 
 
